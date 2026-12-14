@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Icon from './ui/Icon'
 import SectionHeading from './ui/SectionHeading'
 import WhatsAppIcon from './ui/WhatsAppIcon'
-import { instituciones, peritajes, procesoPeritaje, whatsappUrl } from '../data/site'
+import { materias, peritajes, procesoPeritaje, whatsappUrl } from '../data/site'
 
 export default function Peritajes() {
   return (
@@ -12,11 +12,11 @@ export default function Peritajes() {
         className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:28px_28px]"
       />
       <div className="container-page relative">
-        <SectionHeading eyebrow="Pericia forense" title="Peritajes psicológicos para tribunales" dark>
-          Informes periciales con rigor técnico-científico, para causas de familia y penales.
+        <SectionHeading eyebrow="Pericia forense" title="Áreas de práctica pericial" dark>
+          Evaluaciones con rigor técnico y claridad diagnóstica para causas penales, de familia, civiles y laborales.
         </SectionHeading>
 
-        <ul className="grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-px overflow-hidden rounded-3xl bg-white/10 lg:grid-cols-3">
           {peritajes.map((p, i) => (
             <li
               key={p.titulo}
@@ -47,12 +47,12 @@ export default function Peritajes() {
         {/* CTA */}
         <div className="reveal mt-20 flex flex-col items-start justify-between gap-8 rounded-3xl bg-cream-100 p-8 text-ink sm:p-10 lg:flex-row lg:items-center">
           <div>
-            <h3 className="font-display text-2xl font-medium">¿Necesitas un peritaje psicológico?</h3>
+            <h3 className="font-display text-2xl font-medium">¿Necesitas una evaluación pericial?</h3>
             <p className="mt-2 max-w-xl text-muted">
-              Cuéntame brevemente tu caso y te indico si corresponde, los plazos y los pasos a seguir.
+              Para coordinar evaluaciones periciales o revisar los antecedentes técnicos de una causa.
             </p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-teal-700">
-              {instituciones.map((inst) => (
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-teal-700" aria-label="Materias">
+              {materias.map((inst) => (
                 <li key={inst} className="flex items-center gap-1.5">
                   <ArrowRight className="size-3.5" aria-hidden="true" /> {inst}
                 </li>
@@ -60,12 +60,12 @@ export default function Peritajes() {
             </ul>
           </div>
           <a
-            href={whatsappUrl('Hola Patricia, necesito información sobre un peritaje psicológico.')}
+            href={whatsappUrl('Hola Patricia, quisiera coordinar una evaluación pericial.')}
             target="_blank"
             rel="noreferrer"
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-teal-600 px-7 py-3.5 font-semibold text-white transition hover:bg-teal-700"
           >
-            <WhatsAppIcon /> Consultar por peritaje
+            <WhatsAppIcon /> Coordinar evaluación
           </a>
         </div>
       </div>

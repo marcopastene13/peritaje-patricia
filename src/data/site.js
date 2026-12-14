@@ -4,9 +4,10 @@
  */
 
 export const contacto = {
-  nombre: 'Patricia Santander',
-  titulo: 'Psicóloga perito forense',
-  acreditacion: 'Acreditada en las Cortes de Apelaciones del país · 2026–2027',
+  nombre: 'Patricia Santander Pérez',
+  titulo: 'Psicóloga Clínica y Perito Judicial',
+  acreditacion: 'Acreditada ante Cortes de Apelaciones del país',
+  cargoCentro: 'Codirectora de Centro Psicológico Centenario',
   whatsapp: '56986431293', // sin "+" ni espacios
   telefonoVisible: '+56 9 8643 1293',
   email: 'cconsultapsicologica@gmail.com',
@@ -22,7 +23,8 @@ export const contacto = {
   registroSIS: '',
 }
 
-export const aniosExperiencia = 10
+export const aniosPericial = 6
+export const aniosClinica = 11
 
 export const whatsappUrl = (mensaje = 'Hola Patricia, quisiera agendar una hora.') =>
   `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje)}`
@@ -36,79 +38,69 @@ export const navLinks = [
 ]
 
 export const cifras = [
-  { valor: `${aniosExperiencia}`, label: 'años de experiencia' },
-  { valor: '+500', label: 'pacientes atendidos' },
-  { valor: '+100', label: 'peritajes realizados' },
+  { valor: `${aniosPericial}`, label: 'años de ejercicio pericial' },
+  { valor: `${aniosClinica}`, label: 'años de trayectoria clínica' },
+  { valor: '4', label: 'materias: penal, familia, civil y laboral' },
 ]
 
-export const enfoques = ['Humanista', 'Integrativo', 'Cognitivo-conductual']
+export const presentacion =
+  'Integro más de una década de experiencia clínica y psicodiagnóstica con 6 años de práctica pericial en tribunales de justicia. Mi trabajo se sustenta en metodologías replicables e instrumentos psicométricos validados internacionalmente, aportando rigor técnico y claridad diagnóstica en causas penales, de familia, civiles y laborales (incluyendo Ley Karin).'
+
+export const credenciales = [
+  'Acreditada ante Cortes de Apelaciones del país',
+  `${aniosPericial} años de ejercicio pericial`,
+  `Codirectora de Centro Psicológico Centenario (${aniosClinica} años de trayectoria clínica)`,
+]
 
 export const rasgos = [
   {
-    icon: 'HeartHandshake',
-    titulo: 'Alianza terapéutica',
-    texto: 'Un vínculo de confianza para que el proceso sea seguro y transformador.',
+    icon: 'ClipboardList',
+    titulo: 'Metodologías replicables',
+    texto: 'Procedimientos de evaluación explícitos, que otro profesional puede revisar y reproducir.',
+  },
+  {
+    icon: 'Brain',
+    titulo: 'Instrumentos validados',
+    texto: 'Instrumentos psicométricos validados internacionalmente.',
   },
   {
     icon: 'Scale',
-    titulo: 'Rigor forense',
-    texto: 'Informes con respaldo técnico y científico, pensados para el tribunal.',
+    titulo: 'Rigor técnico',
+    texto: 'Informes ajustados estrictamente al objeto pericial de cada causa.',
   },
   {
-    icon: 'Sprout',
-    titulo: 'Centrado en la persona',
-    texto: 'Cada proceso se adapta a tus necesidades reales y a tu ritmo.',
-  },
-  {
-    icon: 'BookOpen',
-    titulo: 'Formación continua',
-    texto: 'Actualización permanente en psicoterapia, psicodiagnóstico y pericia.',
+    icon: 'SearchCheck',
+    titulo: 'Claridad diagnóstica',
+    texto: 'Conclusiones claras y fundadas, útiles para la toma de decisiones judiciales.',
   },
 ]
 
 export const peritajes = [
   {
     icon: 'FileText',
-    titulo: 'Daño psicológico',
-    texto: 'Impacto psicológico en víctimas de delitos, accidentes o situaciones traumáticas, para causas penales y civiles.',
-  },
-  {
-    icon: 'Users',
-    titulo: 'Competencias parentales',
-    texto: 'Habilidades y capacidades de progenitores en causas de cuidado personal y relación directa y regular.',
-  },
-  {
-    icon: 'SearchCheck',
-    titulo: 'Credibilidad del testimonio',
-    texto: 'Coherencia y consistencia del relato en víctimas y testigos, especialmente niños, niñas y adolescentes.',
+    titulo: 'Evaluación psicológica y psicosocial',
+    texto:
+      'Elaboración de informes periciales de daño y secuelas, evaluación de dinámicas familiares y valoración de riesgo de reincidencia, ajustados estrictamente al objeto pericial de cada causa.',
   },
   {
     icon: 'Brain',
-    titulo: 'Estado mental',
-    texto: 'Evaluación del estado mental de la persona al momento de los hechos en causas penales.',
+    titulo: 'Psicodiagnóstico especializado',
+    texto:
+      'Aplicación de baterías clínicas y evaluaciones del neurodesarrollo (acreditación ADOS-2) orientadas a responder requerimientos específicos del ámbito judicial.',
   },
   {
-    icon: 'Baby',
-    titulo: 'Evaluación de NNA',
-    texto: 'Entrevista y evaluación especializada de niños y adolescentes en contexto judicial.',
-  },
-  {
-    icon: 'Gavel',
-    titulo: 'Declaración en juicio',
-    texto: 'Exposición y defensa técnica del informe como perito en audiencias de familia y penal.',
+    icon: 'SearchCheck',
+    titulo: 'Análisis clínico-forense de antecedentes',
+    texto:
+      'Revisión técnica de los elementos psicológicos y conductuales presentes en la carpeta investigativa o expediente, entregando una lectura especializada que permita dimensionar las variables psicológicas del caso y orientar la pertinencia de las evaluaciones a solicitar.',
   },
 ]
 
-export const instituciones = [
-  'Tribunales de Familia',
-  'Juzgados de Garantía',
-  'Tribunales Orales en lo Penal',
-  'Abogados particulares',
-]
+export const materias = ['Penal', 'Familia', 'Civil', 'Laboral (incluye Ley Karin)']
 
 export const procesoPeritaje = [
-  { titulo: 'Primer contacto', texto: 'Revisamos la causa, la pregunta pericial y los plazos del tribunal.' },
-  { titulo: 'Evaluación', texto: 'Entrevistas, instrumentos psicológicos y revisión de antecedentes.' },
+  { titulo: 'Revisión de antecedentes', texto: 'Analizamos la causa, el objeto pericial y los plazos del tribunal.' },
+  { titulo: 'Evaluación', texto: 'Entrevistas y aplicación de instrumentos psicométricos validados.' },
   { titulo: 'Informe pericial', texto: 'Documento técnico con metodología, resultados y conclusiones fundadas.' },
   { titulo: 'Juicio', texto: 'Declaración como perito y respuesta a las preguntas de las partes.' },
 ]
@@ -132,7 +124,7 @@ export const servicios = [
   {
     icon: 'ClipboardList',
     titulo: 'Psicodiagnóstico',
-    texto: 'Evaluación completa con tests y entrevistas clínicas, con informe escrito.',
+    texto: 'Evaluación con baterías clínicas y del neurodesarrollo (ADOS-2), con informe escrito.',
   },
   {
     icon: 'Compass',
@@ -149,39 +141,32 @@ export const servicios = [
 export const experiencia = [
   {
     periodo: '2026 — 2027',
-    cargo: 'Psicóloga perito forense acreditada',
+    cargo: 'Perito psicóloga acreditada',
     lugar: 'Cortes de Apelaciones del país',
-    texto: 'Acreditada como perito psicóloga ante las Cortes de Apelaciones de Chile para el período 2026–2027.',
-    area: 'Forense',
+    texto: 'Acreditada como perito ante las Cortes de Apelaciones de Chile.',
+    area: 'Pericial',
   },
   {
-    periodo: '2018 — hoy',
-    cargo: 'Perito judicial forense independiente',
-    lugar: 'Tribunales de Familia y Juzgados de Garantía, RM',
+    periodo: '2020 — hoy',
+    cargo: 'Perito judicial',
+    lugar: 'Tribunales de justicia',
     texto:
-      'Informes psicológicos periciales de daño, competencias parentales, credibilidad del testimonio y estado mental. Declaración como perito.',
-    area: 'Forense',
+      'Informes periciales psicológicos y psicosociales en causas penales, de familia, civiles y laborales (incluida Ley Karin). Declaración como perito en juicio.',
+    area: 'Pericial',
   },
   {
     periodo: '2015 — hoy',
-    cargo: 'Psicóloga',
+    cargo: 'Codirectora y psicóloga clínica',
     lugar: 'Centro Psicológico Centenario, Maipú',
     texto:
-      'Atención individual, infantil y familiar. Psicodiagnóstico, psicoterapia y orientación a padres, en coordinación con un equipo multidisciplinario.',
-    area: 'Terapia',
-  },
-  {
-    periodo: '2012 — 2015',
-    cargo: 'Psicóloga',
-    lugar: 'CESFAM, Municipalidad de Maipú',
-    texto:
-      'Salud mental en atención primaria: psicoterapia breve, intervención en crisis y programas de violencia intrafamiliar.',
-    area: 'Terapia',
+      'Dirección del centro y atención clínica individual, infantil y familiar. Psicodiagnóstico y evaluaciones del neurodesarrollo.',
+    area: 'Clínica',
   },
 ]
 
 export const formacion = {
-  titulo: { titulo: 'Psicóloga', inst: 'Universidad de Las Américas (UDLA)', anio: 2012 },
+  titulo: { titulo: 'Psicóloga', inst: 'Universidad de Las Américas (UDLA)', anio: 2015 },
+  acreditaciones: ['Perito acreditada ante Cortes de Apelaciones del país', 'Acreditación ADOS-2'],
   postitulos: [
     { titulo: 'Diplomado en Psicología Jurídica y Pericia Forense', inst: 'Universidad Andrés Bello', anio: 2019 },
     { titulo: 'Diplomado en Psicoterapia Infanto-Juvenil', inst: 'ADIPA', anio: 2017 },
@@ -193,8 +178,9 @@ export const formacion = {
 }
 
 export const motivosConsulta = [
-  'Psicoterapia',
+  'Evaluación pericial',
+  'Análisis de antecedentes',
   'Psicodiagnóstico',
-  'Peritaje judicial',
+  'Psicoterapia',
   'Otro',
 ]

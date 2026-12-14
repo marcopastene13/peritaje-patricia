@@ -1,9 +1,9 @@
-import { GraduationCap } from 'lucide-react'
+import { BadgeCheck, GraduationCap } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import { formacion } from '../data/site'
 
 export default function Formacion() {
-  const { titulo, postitulos } = formacion
+  const { titulo, acreditaciones, postitulos } = formacion
   const ordenados = [...postitulos].sort((a, b) => b.anio - a.anio)
 
   return (
@@ -16,6 +16,14 @@ export default function Formacion() {
             <p className="mt-6 text-sm text-teal-100">Título profesional · {titulo.anio}</p>
             <p className="mt-1 font-display text-2xl font-medium">{titulo.titulo}</p>
             <p className="mt-1 text-teal-100">{titulo.inst}</p>
+            <ul className="mt-6 space-y-2 border-t border-white/15 pt-5 text-sm">
+              {acreditaciones.map((a) => (
+                <li key={a} className="flex items-start gap-2">
+                  <BadgeCheck className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden="true" />
+                  {a}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

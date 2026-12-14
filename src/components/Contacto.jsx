@@ -64,8 +64,8 @@ export default function Contacto() {
   return (
     <section id="contacto" className="bg-cream-100 py-24 sm:py-32">
       <div className="container-page">
-        <SectionHeading eyebrow="Contacto" title="Agenda tu hora">
-          Escríbeme por WhatsApp o completa el formulario y te respondo a la brevedad para coordinar.
+        <SectionHeading eyebrow="Contacto" title="Contacto profesional">
+          Para coordinar evaluaciones periciales o revisar los antecedentes técnicos de una causa.
         </SectionHeading>
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">

@@ -1,5 +1,6 @@
 import Icon from './ui/Icon'
-import { aniosExperiencia, contacto, enfoques, rasgos } from '../data/site'
+import { BadgeCheck } from 'lucide-react'
+import { credenciales, presentacion, rasgos } from '../data/site'
 
 export default function Sobre() {
   return (
@@ -8,24 +9,15 @@ export default function Sobre() {
         <div className="reveal">
           <p className="text-xs font-semibold tracking-[0.2em] text-teal-500 uppercase">Sobre mí</p>
           <h2 className="mt-3 font-display text-3xl leading-tight font-medium text-ink sm:text-4xl">
-            {aniosExperiencia} años acompañando personas y familias
+            Experiencia clínica y rigor pericial
           </h2>
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-            <p>
-              Soy psicóloga perito forense, acreditada en las Cortes de Apelaciones del país (2026–2027), con experiencia en atención psicológica y pericia forense. Trabajo con
-              niños, adolescentes, adultos y familias desde una mirada integradora y centrada en la persona.
-            </p>
-            <p>
-              Mi labor terapéutica se desarrolla en el <strong className="font-semibold text-ink">{contacto.centro}</strong>,
-              en Maipú. En paralelo ejerzo como perito judicial independiente, elaborando informes técnicos para causas
-              de familia y penales.
-            </p>
-          </div>
+          <p className="mt-6 text-lg leading-relaxed text-muted">{presentacion}</p>
 
-          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Enfoques terapéuticos">
-            {enfoques.map((e) => (
-              <li key={e} className="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700">
-                {e}
+          <ul className="mt-8 space-y-3" aria-label="Credenciales">
+            {credenciales.map((c) => (
+              <li key={c} className="flex items-start gap-3 text-ink">
+                <BadgeCheck className="mt-0.5 size-5 shrink-0 text-teal-500" aria-hidden="true" />
+                <span>{c}</span>
               </li>
             ))}
           </ul>

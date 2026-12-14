@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <Logo inverted />
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
-              Psicóloga perito forense, acreditada en las Cortes de Apelaciones del país (2026–2027). Atención psicológica y peritajes en {contacto.comuna}.
+              {contacto.titulo}. {contacto.acreditacion}. {contacto.cargoCentro}, {contacto.comuna}.
             </p>
           </div>
 

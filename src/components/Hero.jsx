@@ -13,41 +13,42 @@ export default function Hero() {
         <div>
           <p className="reveal inline-flex items-center gap-2 rounded-2xl border border-teal-600/15 bg-white/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-600">
             <span className="size-1.5 shrink-0 rounded-full bg-teal-500" />
-            <span>
-              Psicóloga perito forense · <span className="font-medium">{contacto.acreditacion}</span>
-            </span>
+            <span>{contacto.acreditacion}</span>
           </p>
 
           <h1
             className="reveal mt-6 font-display text-[2.35rem] leading-[1.08] font-medium text-ink sm:text-6xl lg:text-[4.25rem]"
             style={{ '--reveal-delay': '80ms' }}
           >
-            Evaluación psicológica <em className="text-teal-600 italic">rigurosa</em>, acompañamiento{' '}
-            <em className="text-teal-600 italic">humano</em>.
+            {contacto.nombre}
+            <span className="mt-3 block text-2xl leading-snug text-teal-600 italic sm:text-3xl lg:text-4xl">
+              {contacto.titulo}
+            </span>
           </h1>
 
           <p
             className="reveal mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
             style={{ '--reveal-delay': '160ms' }}
           >
-            Soy Patricia Santander. Realizo peritajes psicológicos para tribunales de familia y causas penales, y
-            atiendo a niños, adolescentes, adultos y familias en {contacto.centro}, Maipú.
+            Peritajes psicológicos con metodologías replicables e instrumentos psicométricos validados
+            internacionalmente, para causas penales, de familia, civiles y laborales (incluida Ley Karin).
+            {' '}{contacto.cargoCentro}.
           </p>
 
           <div className="reveal mt-9 flex flex-wrap gap-3" style={{ '--reveal-delay': '240ms' }}>
             <a
-              href={whatsappUrl()}
+              href={whatsappUrl('Hola Patricia, quisiera coordinar una evaluación pericial.')}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-teal-900/15 transition hover:bg-teal-700 active:scale-[0.98]"
             >
-              <WhatsAppIcon /> Agendar hora
+              <WhatsAppIcon /> Coordinar evaluación
             </a>
             <a
               href="#peritajes"
               className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-7 py-3.5 font-semibold text-ink transition hover:border-teal-600 hover:text-teal-600"
             >
-              Solicitar peritaje
+              Áreas de práctica
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -72,7 +73,7 @@ export default function Hero() {
             <source srcSet="/images/patricia.webp" type="image/webp" />
             <img
               src="/images/patricia.jpg"
-              alt="Retrato de Patricia Santander, psicóloga"
+              alt="Retrato de Patricia Santander Pérez, psicóloga y perito judicial"
               width="640"
               height="800"
               fetchPriority="high"
