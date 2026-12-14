@@ -1,37 +1,71 @@
-const tipos = [
-  { title:"Daño psicologico", desc:"Evaluacion del impacto psicologico en victimas de delitos, accidentes o situaciones traumaticas para causas penales y civiles." },
-  { title:"Competencias parentales", desc:"Evaluacion de las habilidades y capacidades de progenitores en contexto de tuicion, visitas y cuidado personal de hijos." },
-  { title:"Credibilidad del testimonio", desc:"Evaluacion de la coherencia, consistencia y veracidad del relato en victimas y testigos, especialmente en menores." },
-  { title:"Estado mental", desc:"Evaluacion psicologica para determinar el estado mental al momento de los hechos en causas penales." },
-  { title:"Evaluacion de menores", desc:"Entrevista y evaluacion psicologica especializada de ninos y adolescentes en contexto judicial." },
-  { title:"Informes y declaracion en juicio", desc:"Elaboracion de informes periciales y participacion como testigo experto en audiencias de tribunales de familia y penal." },
-]
+import { ArrowRight } from 'lucide-react'
+import Icon from './ui/Icon'
+import SectionHeading from './ui/SectionHeading'
+import WhatsAppIcon from './ui/WhatsAppIcon'
+import { instituciones, peritajes, procesoPeritaje, whatsappUrl } from '../data/site'
 
 export default function Peritajes() {
   return (
-    <section id="peritajes" className="py-24 bg-[#1a2e2b]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <span className="text-[#a8dfd5] font-semibold text-sm uppercase tracking-widest">Pericia forense</span>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-white">Peritaje Judicial Forense</h2>
-          <p className="mt-4 text-white/60 max-w-2xl mx-auto">Elaboro informes periciales psicologicos con rigor tecnico-cientifico para tribunales de familia y juzgados de garantia.</p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {tipos.map((t,i) => (
-            <div key={i} className="border border-white/10 rounded-2xl p-7 hover:border-[#2a7c6f] hover:bg-white/5 transition-all">
-              <div className="w-10 h-1 bg-[#2a7c6f] rounded mb-5"></div>
-              <h3 className="text-white font-bold text-base mb-2">{t.title}</h3>
-              <p className="text-white/60 text-sm leading-relaxed">{t.desc}</p>
-            </div>
+    <section id="peritajes" className="relative overflow-hidden bg-teal-800 py-24 text-white sm:py-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:28px_28px]"
+      />
+      <div className="container-page relative">
+        <SectionHeading eyebrow="Pericia forense" title="Peritajes psicológicos para tribunales" dark>
+          Informes periciales con rigor técnico-científico, para causas de familia y penales.
+        </SectionHeading>
+
+        <ul className="grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {peritajes.map((p, i) => (
+            <li
+              key={p.titulo}
+              className="reveal group bg-teal-800 p-8 transition-colors hover:bg-teal-700"
+              style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}
+            >
+              <Icon name={p.icon} className="size-7 text-gold-300" />
+              <h3 className="mt-5 text-lg font-semibold">{p.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-teal-100/75">{p.texto}</p>
+            </li>
           ))}
+        </ul>
+
+        {/* Proceso */}
+        <div className="mt-24">
+          <h3 className="reveal text-center font-display text-2xl font-medium sm:text-3xl">¿Cómo es el proceso?</h3>
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {procesoPeritaje.map((paso, i) => (
+              <li key={paso.titulo} className="reveal relative" style={{ '--reveal-delay': `${i * 100}ms` }}>
+                <span className="font-display text-5xl font-light text-gold-300/80">0{i + 1}</span>
+                <h4 className="mt-3 font-semibold">{paso.titulo}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-teal-100/75">{paso.texto}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="mt-16 bg-[#2a7c6f]/20 border border-[#2a7c6f]/30 rounded-2xl p-8 text-center">
-          <h3 className="text-white font-bold text-xl mb-2">Necesitas un peritaje psicologico?</h3>
-          <p className="text-white/70 mb-6">Contactame para evaluar tu caso y elaborar el informe pericial que necesitas.</p>
-          <a href="https://wa.me/56986431293?text=Hola Patricia, necesito un peritaje psicologico"
-            target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-[#2a7c6f] text-white font-semibold px-8 py-3.5 rounded-full hover:bg-[#3a9e8e] transition-colors">
-            Consultar sobre peritaje
+
+        {/* CTA */}
+        <div className="reveal mt-20 flex flex-col items-start justify-between gap-8 rounded-3xl bg-cream-100 p-8 text-ink sm:p-10 lg:flex-row lg:items-center">
+          <div>
+            <h3 className="font-display text-2xl font-medium">¿Necesitas un peritaje psicológico?</h3>
+            <p className="mt-2 max-w-xl text-muted">
+              Cuéntame brevemente tu caso y te indico si corresponde, los plazos y los pasos a seguir.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-teal-700">
+              {instituciones.map((inst) => (
+                <li key={inst} className="flex items-center gap-1.5">
+                  <ArrowRight className="size-3.5" aria-hidden="true" /> {inst}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={whatsappUrl('Hola Patricia, necesito información sobre un peritaje psicológico.')}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-teal-600 px-7 py-3.5 font-semibold text-white transition hover:bg-teal-700"
+          >
+            <WhatsAppIcon /> Consultar por peritaje
           </a>
         </div>
       </div>

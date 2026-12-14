@@ -1,45 +1,51 @@
+import Icon from './ui/Icon'
+import { aniosExperiencia, contacto, enfoques, rasgos } from '../data/site'
+
 export default function Sobre() {
-  const rasgos = [
-    { icon: "❤", title: "Enfoque humanista", desc: "Cada persona es unica. Adapto el proceso terapeutico a tus necesidades reales." },
-    { icon: "⚖", title: "Experiencia forense", desc: "Peritajes psicologicos con rigurosidad tecnica y respaldo cientifico para tribunales." },
-    { icon: "🤝", title: "Alianza terapeutica", desc: "Construyo un vinculo de confianza para que el proceso sea seguro y transformador." },
-    { icon: "📚", title: "Formacion continua", desc: "Actualizacion permanente en psicoterapia, psicodiagnostico y pericia judicial." },
-  ]
   return (
-    <section id="sobre" className="py-24 bg-[#f5f0eb]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="text-[#2a7c6f] font-semibold text-sm uppercase tracking-widest">Sobre mi</span>
-            <h2 className="mt-2 text-3xl md:text-4xl font-bold text-[#1a2e2b] leading-tight">
-              Mas de una decada<br/>acompanando vidas
-            </h2>
-            <p className="mt-6 text-[#4a6b66] leading-relaxed">
-              Soy Patricia Santander, psicologa clinica titulada con mas de 10 años de experiencia
-              en atencion psicologica y pericia forense. Trabajo con ninos, adolescentes, adultos
-              y familias desde una perspectiva integradora y centrada en la persona.
+    <section id="sobre" className="py-24 sm:py-32">
+      <div className="container-page grid gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className="reveal">
+          <p className="text-xs font-semibold tracking-[0.2em] text-teal-500 uppercase">Sobre mí</p>
+          <h2 className="mt-3 font-display text-3xl leading-tight font-medium text-ink sm:text-4xl">
+            Más de {aniosExperiencia} años acompañando personas y familias
+          </h2>
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              Soy psicóloga clínica titulada, con experiencia en atención psicológica y pericia forense. Trabajo con
+              niños, adolescentes, adultos y familias desde una mirada integradora y centrada en la persona.
             </p>
-            <p className="mt-4 text-[#4a6b66] leading-relaxed">
-              Mi labor clinica se desarrolla en el Centro Psicologico Centenario en Maipu,
-              donde ofrezco psicoterapia individual y familiar, ademas de psicodiagnostico.
-              En paralelo, ejerzo como perito judicial forense independiente en causas de
-              familia y penales, elaborando informes tecnicos para tribunales de justicia.
+            <p>
+              Mi labor clínica se desarrolla en el <strong className="font-semibold text-ink">{contacto.centro}</strong>,
+              en Maipú. En paralelo ejerzo como perito judicial independiente, elaborando informes técnicos para causas
+              de familia y penales.
             </p>
-            <a href="#contacto"
-              className="inline-block mt-8 bg-[#2a7c6f] text-white font-semibold px-8 py-3 rounded-full hover:bg-[#1f5e54] transition-colors">
-              Contactar ahora
-            </a>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {rasgos.map((r, i) => (
-              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <span className="text-3xl">{r.icon}</span>
-                <h3 className="mt-3 font-bold text-[#1a2e2b] text-sm">{r.title}</h3>
-                <p className="mt-1 text-[#4a6b66] text-xs leading-relaxed">{r.desc}</p>
-              </div>
+
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Enfoques terapéuticos">
+            {enfoques.map((e) => (
+              <li key={e} className="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700">
+                {e}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
+
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {rasgos.map((r, i) => (
+            <li
+              key={r.titulo}
+              className="reveal rounded-3xl border border-ink/[0.06] bg-white p-7 shadow-sm shadow-teal-900/[0.03]"
+              style={{ '--reveal-delay': `${i * 80}ms` }}
+            >
+              <span className="grid size-11 place-items-center rounded-2xl bg-cream-100 text-teal-600">
+                <Icon name={r.icon} className="size-5" />
+              </span>
+              <h3 className="mt-5 font-semibold text-ink">{r.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{r.texto}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

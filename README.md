@@ -1,16 +1,31 @@
-# React + Vite
+# Patricia Santander · Peritajes psicológicos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page de Patricia Santander, psicóloga clínica y perito judicial forense (Centro Psicológico Centenario, Maipú).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + Vite 8
+- Tailwind CSS 4 (configurado en `src/index.css` con `@theme`, sin `tailwind.config.js`)
+- Íconos: `lucide-react`
+- Tipografías autoalojadas: Fraunces (títulos) e Inter (texto) vía Fontsource
 
-## React Compiler
+## Desarrollo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # servidor local
+npm run build    # build de producción en dist/
+npm run lint
+```
 
-## Expanding the ESLint configuration
+## Editar contenido
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Todos los textos, servicios, trayectoria, formación y datos de contacto están en **`src/data/site.js`**.
+No hace falta tocar los componentes para cambiar un teléfono, agregar un curso o cambiar un horario.
+
+Imágenes en `public/images/`:
+
+- `patricia.webp` / `patricia.jpg`: retrato (640×800)
+- `og-image.jpg`: imagen al compartir el link (1200×630)
+
+Si cambias el teléfono o el correo, actualiza también el bloque JSON-LD de `index.html`.

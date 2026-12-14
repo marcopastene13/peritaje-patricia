@@ -1,58 +1,93 @@
-const WA = 'https://wa.me/56986431293'
+import { ArrowRight, MapPin, Video } from 'lucide-react'
+import WhatsAppIcon from './ui/WhatsAppIcon'
+import { LogoMark } from './ui/Logo'
+import { cifras, contacto, whatsappUrl } from '../data/site'
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center"
-      style={{background: 'linear-gradient(135deg,#1a2e2b 0%,#2a7c6f 60%,#3a9e8e 100%)'}}>
-      <div className="relative max-w-6xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center">
+    <section id="inicio" className="relative overflow-hidden bg-cream-100 pt-32 pb-20 sm:pt-40 lg:pb-28">
+      {/* Isotipo decorativo de fondo */}
+      <LogoMark className="pointer-events-none absolute -top-24 -right-24 hidden size-[28rem] lg:block text-teal-600/[0.05] [--logo-bg:transparent]" />
+
+      <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <span className="inline-block bg-white/20 text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-6 tracking-wide uppercase">
-            Psicóloga Clínica | Perito Judicial Forense
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-            Patricia<br/>
-            <span className="text-[#a8dfd5]">Santander</span>
-          </h1>
-          <p className="text-white/80 text-lg leading-relaxed mb-10">
-            Atención psicológica clínica y peritajes forenses en Maipú.
-            Acompañamiento terapéutico, psicodiagnóstico y elaboración de
-            informes psicológicos para tribunales de familia y causas penales.
+          <p className="reveal inline-flex items-center gap-2 rounded-full border border-teal-600/15 bg-white/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-600">
+            <span className="size-1.5 rounded-full bg-teal-500" />
+            Psicóloga clínica · Perito judicial forense
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a href={`${WA}?text=Hola Patricia, quisiera agendar una hora`}
-              target="_blank" rel="noreferrer"
-              className="bg-white text-[#2a7c6f] font-bold px-8 py-3.5 rounded-full hover:bg-[#e8f4f1] transition-colors shadow-lg">
-              Agendar hora
+
+          <h1
+            className="reveal mt-6 font-display text-[2.35rem] leading-[1.08] font-medium text-ink sm:text-6xl lg:text-[4.25rem]"
+            style={{ '--reveal-delay': '80ms' }}
+          >
+            Evaluación psicológica <em className="text-teal-600 italic">rigurosa</em>, acompañamiento{' '}
+            <em className="text-teal-600 italic">humano</em>.
+          </h1>
+
+          <p
+            className="reveal mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            style={{ '--reveal-delay': '160ms' }}
+          >
+            Soy Patricia Santander. Realizo peritajes psicológicos para tribunales de familia y causas penales, y
+            atiendo a niños, adolescentes, adultos y familias en {contacto.centro}, Maipú.
+          </p>
+
+          <div className="reveal mt-9 flex flex-wrap gap-3" style={{ '--reveal-delay': '240ms' }}>
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-teal-900/15 transition hover:bg-teal-700 active:scale-[0.98]"
+            >
+              <WhatsAppIcon /> Agendar hora
             </a>
-            <a href="#sobre"
-              className="border-2 border-white text-white font-semibold px-8 py-3.5 rounded-full hover:bg-white/10 transition-colors">
-              Conocer más
+            <a
+              href="#peritajes"
+              className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-7 py-3.5 font-semibold text-ink transition hover:border-teal-600 hover:text-teal-600"
+            >
+              Solicitar peritaje
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
-          <div className="mt-12 flex gap-8">
-            <div>
-              <p className="text-3xl font-bold text-white">+10</p>
-              <p className="text-white/70 text-sm">Años de experiencia</p>
-            </div>
-            <div className="w-px bg-white/20"></div>
-            <div>
-              <p className="text-3xl font-bold text-white">+500</p>
-              <p className="text-white/70 text-sm">Pacientes atendidos</p>
-            </div>
-            <div className="w-px bg-white/20"></div>
-            <div>
-              <p className="text-3xl font-bold text-white">+100</p>
-              <p className="text-white/70 text-sm">Peritajes realizados</p>
-            </div>
-          </div>
+
+          <dl
+            className="reveal mt-12 grid max-w-lg grid-cols-3 divide-x divide-ink/10 border-t border-ink/10 pt-6"
+            style={{ '--reveal-delay': '320ms' }}
+          >
+            {cifras.map((c) => (
+              <div key={c.label} className="px-4 first:pl-0">
+                <dt className="sr-only">{c.label}</dt>
+                <dd className="font-display text-3xl font-medium text-teal-600 sm:text-4xl">{c.valor}</dd>
+                <dd className="mt-1 text-xs leading-snug text-muted sm:text-sm">{c.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="hidden md:flex justify-center">
-          <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
+
+        <div className="reveal relative mx-auto w-full max-w-sm lg:max-w-none" style={{ '--reveal-delay': '200ms' }}>
+          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] bg-teal-600/10" />
+          <picture>
+            <source srcSet="/images/patricia.webp" type="image/webp" />
             <img
-              src="/images/patty.jpg"
-              alt="Patricia Santander - Psicóloga Clínica"
-              className="w-full h-full object-cover object-top"
+              src="/images/patricia.jpg"
+              alt="Retrato de Patricia Santander, psicóloga"
+              width="640"
+              height="800"
+              fetchPriority="high"
+              className="relative aspect-[4/5] w-full rounded-t-full rounded-b-[2rem] object-cover object-top shadow-2xl shadow-teal-900/20"
             />
+          </picture>
+
+          <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-teal-900/10 sm:-left-8">
+            <span className="grid size-10 place-items-center rounded-full bg-teal-50 text-teal-600">
+              <MapPin className="size-5" aria-hidden="true" />
+            </span>
+            <span className="text-sm leading-tight">
+              <span className="block font-semibold text-ink">Maipú, Santiago</span>
+              <span className="flex items-center gap-1 text-muted">
+                <Video className="size-3.5" aria-hidden="true" /> también online
+              </span>
+            </span>
           </div>
         </div>
       </div>

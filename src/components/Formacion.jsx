@@ -1,59 +1,39 @@
-const academica = [
-  { titulo: "Psicologa", inst: "Universidad de Las Americas (UDLA)", anno: "2012" },
-]
-const posgrado = [
-  { titulo: "Diplomado en Psicologia Juridica y Pericia Forense", inst: "Universidad Andres Bello (UNAB)", anno: "2019" },
-  { titulo: "Diplomado en Psicoterapia Infanto-Juvenil", inst: "ADIPA", anno: "2017" },
-  { titulo: "Diplomado en Terapia Cognitivo Conductual", inst: "Instituto Virtus", anno: "2016" },
-  { titulo: "Seminario Internacional de Psicodiagnostico", inst: "Sociedad Chilena de Psicologia Clinica", anno: "2020" },
-  { titulo: "Curso: Evaluacion de Competencias Parentales", inst: "ADIPA", anno: "2021" },
-  { titulo: "Curso: Intervencion en Crisis y Primeros Auxilios Psicologicos", inst: "OPS/OMS Chile", anno: "2022" },
-]
+import { GraduationCap } from 'lucide-react'
+import SectionHeading from './ui/SectionHeading'
+import { formacion } from '../data/site'
 
 export default function Formacion() {
+  const { titulo, postitulos } = formacion
+  const ordenados = [...postitulos].sort((a, b) => b.anio - a.anio)
+
   return (
-    <section id="formacion" className="py-24 bg-white">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <span className="text-[#2a7c6f] font-semibold text-sm uppercase tracking-widest">Formacion</span>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-[#1a2e2b]">Educacion y certificaciones</h2>
+    <section id="formacion" className="py-24 sm:py-32">
+      <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <SectionHeading eyebrow="Formación" title="Educación y especialización" align="left" />
+          <div className="reveal rounded-3xl bg-teal-600 p-8 text-white">
+            <GraduationCap className="size-8 text-gold-300" aria-hidden="true" />
+            <p className="mt-6 text-sm text-teal-100">Título profesional · {titulo.anio}</p>
+            <p className="mt-1 font-display text-2xl font-medium">{titulo.titulo}</p>
+            <p className="mt-1 text-teal-100">{titulo.inst}</p>
+          </div>
         </div>
-        <div className="grid md:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-xl font-bold text-[#1a2e2b] mb-6 flex items-center gap-2">
-              <span className="w-8 h-1 bg-[#2a7c6f] rounded inline-block"></span>
-              Titulo universitario
-            </h3>
-            {academica.map((f,i) => (
-              <div key={i} className="bg-[#f5f0eb] rounded-xl p-6 mb-4">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <p className="font-bold text-[#1a2e2b]">{f.titulo}</p>
-                    <p className="text-[#4a6b66] text-sm mt-1">{f.inst}</p>
-                  </div>
-                  <span className="bg-[#2a7c6f] text-white text-xs font-bold px-3 py-1 rounded-full">{f.anno}</span>
-                </div>
+
+        <ul className="divide-y divide-ink/10 self-end border-y border-ink/10">
+          {ordenados.map((f, i) => (
+            <li
+              key={f.titulo}
+              className="reveal grid grid-cols-[4rem_1fr] gap-4 py-5"
+              style={{ '--reveal-delay': `${i * 50}ms` }}
+            >
+              <span className="font-display text-lg text-teal-600 tabular-nums">{f.anio}</span>
+              <div>
+                <p className="font-medium text-ink">{f.titulo}</p>
+                <p className="mt-0.5 text-sm text-muted">{f.inst}</p>
               </div>
-            ))}
-          </div>
-          <div>
-            <h3 className="text-xl font-bold text-[#1a2e2b] mb-6 flex items-center gap-2">
-              <span className="w-8 h-1 bg-[#2a7c6f] rounded inline-block"></span>
-              Diplomados y cursos
-            </h3>
-            <div className="space-y-3">
-              {posgrado.map((f,i) => (
-                <div key={i} className="flex gap-4 items-start border-b border-gray-100 pb-3">
-                  <span className="text-[#2a7c6f] font-bold text-sm min-w-12">{f.anno}</span>
-                  <div>
-                    <p className="font-medium text-[#1a2e2b] text-sm">{f.titulo}</p>
-                    <p className="text-[#4a6b66] text-xs mt-0.5">{f.inst}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

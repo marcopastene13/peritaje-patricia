@@ -1,67 +1,100 @@
-import { useState, useEffect } from 'react'
-
-const links = [
-  { href: '#sobre', label: 'Sobre mí' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#peritajes', label: 'Peritajes' },
-  { href: '#trayectoria', label: 'Trayectoria' },
-  { href: '#formacion', label: 'Formación' },
-  { href: '#contacto', label: 'Contacto' },
-]
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import Logo from './ui/Logo'
+import { navLinks, whatsappUrl } from '../data/site'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', fn)
-    return () => window.removeEventListener('scroll', fn)
+    const onScroll = () => setScrolled(window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Cierra el menú móvil con Escape
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const solid = scrolled || open
+
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'
-    }`}>
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#inicio" className="flex flex-col leading-tight">
-          <span className="text-lg font-bold text-[#2a7c6f]">Patricia Santander</span>
-          <span className="text-xs text-[#4a6b66]">Psicóloga Clínica &amp; Perito Forense</span>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-300 ${
+        solid ? 'bg-cream-50/90 py-3 shadow-[0_1px_0_rgb(0_0_0/0.06)] backdrop-blur-md' : 'bg-transparent py-5'
+      }`}
+    >
+      <div className="container-page flex items-center justify-between gap-6">
+        <a href="#inicio" aria-label="Patricia Santander, ir al inicio">
+          <Logo />
         </a>
 
-        <nav className="hidden md:flex gap-7">
-          {links.map(l => (
-            <a key={l.href} href={l.href}
-              className="text-sm font-medium text-[#1a2e2b] hover:text-[#2a7c6f] transition-colors">
-              {l.label}
-            </a>
-          ))}
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-sm font-medium text-ink/80 transition-colors hover:text-teal-600">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <a href="https://wa.me/56986431293?text=Hola Patricia, quisiera agendar una hora"
-          target="_blank" rel="noreferrer"
-          className="hidden md:inline-block bg-[#2a7c6f] hover:bg-[#1f6459] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noreferrer"
+          className="hidden rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700 lg:inline-flex"
+        >
           Agendar hora
         </a>
 
-        <button className="md:hidden text-[#1a2e2b]" onClick={() => setOpen(!open)}>
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d={open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
-          </svg>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="menu-movil"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          className="-mr-2 rounded-lg p-2 text-ink lg:hidden"
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
       </div>
 
-      {open && (
-        <div className="md:hidden bg-white px-6 pb-4 shadow-lg">
-          {links.map(l => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}
-              className="block py-2 text-sm font-medium text-[#1a2e2b] hover:text-[#2a7c6f]">
-              {l.label}
-            </a>
+      <div
+        id="menu-movil"
+        hidden={!open}
+        className="container-page lg:hidden"
+      >
+        <ul className="mt-3 border-t border-ink/10 pt-3 pb-2">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-2 py-3 text-base font-medium text-ink hover:bg-teal-50"
+              >
+                {l.label}
+              </a>
+            </li>
           ))}
-        </div>
-      )}
+        </ul>
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noreferrer"
+          className="mb-3 flex justify-center rounded-full bg-teal-600 px-5 py-3 font-semibold text-white"
+        >
+          Agendar hora
+        </a>
+      </div>
     </header>
   )
 }
