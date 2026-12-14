@@ -1,107 +1,215 @@
 import { useState } from 'react'
-import { FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaClock, FaPhone } from 'react-icons/fa'
+import { CircleCheck, Clock, Mail, MapPin } from 'lucide-react'
+import SectionHeading from './ui/SectionHeading'
+import WhatsAppIcon from './ui/WhatsAppIcon'
+import { contacto, motivosConsulta, whatsappUrl } from '../data/site'
+
+const inicial = { nombre: '', telefono: '', motivo: motivosConsulta[0], mensaje: '' }
+
+const inputClass =
+  'w-full rounded-xl border border-ink/15 bg-cream-50 px-4 py-3 text-ink placeholder:text-muted/60 transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/15 focus:outline-none'
 
 export default function Contacto() {
-  const [form, setForm] = useState({ nombre: '', email: '', telefono: '', motivo: '', mensaje: '' })
-  const [enviado, setEnviado] = useState(false)
+  const [form, setForm] = useState(inicial)
+  const [linkEnviado, setLinkEnviado] = useState(null)
 
-  const handleSubmit = (e) => {
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  const onSubmit = (e) => {
     e.preventDefault()
-    setEnviado(true)
+    const lineas = [
+      `Hola Patricia, mi nombre es ${form.nombre.trim()}.`,
+      `Motivo: ${form.motivo}`,
+      form.telefono && `Teléfono: ${form.telefono.trim()}`,
+      form.mensaje && `\n${form.mensaje.trim()}`,
+    ].filter(Boolean)
+    const url = whatsappUrl(lineas.join('\n'))
+    window.open(url, '_blank', 'noopener')
+    setLinkEnviado(url)
   }
 
+  const datos = [
+    {
+      icon: WhatsAppIcon,
+      label: 'WhatsApp',
+      contenido: contacto.telefonoVisible,
+      href: whatsappUrl(),
+      externo: true,
+    },
+    { icon: Mail, label: 'Correo', contenido: contacto.email, href: `mailto:${contacto.email}` },
+    {
+      icon: MapPin,
+      label: 'Consulta',
+      contenido: (
+        <>
+          {contacto.centro}
+          <br />
+          {contacto.comuna}
+        </>
+      ),
+      href: contacto.mapsUrl,
+      externo: true,
+    },
+    {
+      icon: Clock,
+      label: 'Horario',
+      contenido: contacto.horario.map((h) => (
+        <span key={h.dias} className="block">
+          {h.dias}: <span className="tabular-nums">{h.horas}</span>
+        </span>
+      )),
+    },
+  ]
+
   return (
-    <section id="contacto" style={{ background: '#f5f0eb', padding: '5rem 1.5rem' }}>
-      <div className="container-custom">
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-          <span style={{ color: '#2a7c6f', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Contacto</span>
-          <h2 style={{ fontSize: '2.2rem', fontWeight: 700, color: '#1a2e2b', margin: '0.5rem 0 1rem' }}>Agenda tu consulta</h2>
-          <p style={{ color: '#4a6b66', fontSize: '1rem', maxWidth: '500px', margin: '0 auto', lineHeight: 1.7 }}>
-            Puedes contactarme directamente por WhatsApp o completar el formulario y te responderé a la brevedad.
-          </p>
-        </div>
+    <section id="contacto" className="bg-cream-100 py-24 sm:py-32">
+      <div className="container-page">
+        <SectionHeading eyebrow="Contacto" title="Agenda tu hora">
+          Escríbeme por WhatsApp o completa el formulario y te respondo a la brevedad para coordinar.
+        </SectionHeading>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr', gap: '3rem', alignItems: 'start' }}>
-          {/* Info */}
-          <div>
-            {[
-              { icon: <FaWhatsapp color="#25d366" size={22} />, label: 'WhatsApp', value: '+56 9 1234 5678', href: 'https://wa.me/56912345678' },
-              { icon: <FaPhone color="#2a7c6f" size={20} />, label: 'Teléfono', value: '+56 9 1234 5678', href: 'tel:+56912345678' },
-              { icon: <FaEnvelope color="#2a7c6f" size={20} />, label: 'Email', value: 'patricia@psicologia.cl', href: 'mailto:patricia@psicologia.cl' },
-              { icon: <FaMapMarkerAlt color="#2a7c6f" size={20} />, label: 'Ubicación', value: 'Maipú, Santiago, Chile', href: null },
-              { icon: <FaClock color="#2a7c6f" size={20} />, label: 'Horarios', value: 'Lunes a Viernes 9:00 - 19:00', href: null },
-            ].map(({ icon, label, value, href }) => (
-              <div key={label} className="card" style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem', padding: '1rem 1.2rem' }}>
-                <div style={{ width: '42px', height: '42px', background: '#e8f4f1', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  {icon}
-                </div>
-                <div>
-                  <div style={{ color: '#4a6b66', fontSize: '0.78rem', marginBottom: '0.1rem' }}>{label}</div>
-                  {href ? (
-                    <a href={href} style={{ color: '#1a2e2b', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none' }}>{value}</a>
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <ul className="reveal flex flex-col gap-4">
+            {datos.map((d) => {
+              const Contenido = (
+                <>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-600 text-white">
+                    <d.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-wide text-muted uppercase">{d.label}</span>
+                    <span className="mt-0.5 block font-medium text-ink">{d.contenido}</span>
+                  </span>
+                </>
+              )
+              const base = 'flex h-full items-center gap-4 rounded-3xl bg-white p-6 shadow-sm'
+              return (
+                <li key={d.label} className="lg:flex-1">
+                  {d.href ? (
+                    <a
+                      href={d.href}
+                      {...(d.externo && { target: '_blank', rel: 'noreferrer' })}
+                      className={`${base} transition hover:shadow-lg hover:shadow-teal-900/[0.06]`}
+                    >
+                      {Contenido}
+                    </a>
                   ) : (
-                    <span style={{ color: '#1a2e2b', fontWeight: 600, fontSize: '0.95rem' }}>{value}</span>
+                    <div className={base}>{Contenido}</div>
                   )}
-                </div>
-              </div>
-            ))}
+                </li>
+              )
+            })}
+          </ul>
 
-            <a href="https://wa.me/56912345678" target="_blank" rel="noreferrer"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', background: '#25d366', color: '#fff', padding: '1rem', borderRadius: '0.5rem', fontWeight: 700, textDecoration: 'none', fontSize: '1rem', marginTop: '0.5rem' }}>
-              <FaWhatsapp size={22} /> Escribir por WhatsApp
-            </a>
-          </div>
-
-          {/* Form */}
-          <div className="card">
-            {enviado ? (
-              <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-                <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
-                <h3 style={{ color: '#1a2e2b', fontWeight: 700, fontSize: '1.3rem', marginBottom: '0.5rem' }}>Mensaje enviado</h3>
-                <p style={{ color: '#4a6b66' }}>Te contactaré a la brevedad. ¡Gracias!</p>
-                <button onClick={() => setEnviado(false)} className="btn-primary" style={{ marginTop: '1.5rem' }}>Enviar otro mensaje</button>
+          <div className="reveal rounded-3xl bg-white p-7 shadow-sm sm:p-8" style={{ '--reveal-delay': '100ms' }}>
+            {linkEnviado ? (
+              <div className="flex h-full flex-col items-center justify-center py-10 text-center" role="status">
+                <CircleCheck className="size-14 text-teal-500" aria-hidden="true" />
+                <h3 className="mt-5 font-display text-2xl font-medium text-ink">¡Listo! Se abrió WhatsApp</h3>
+                <p className="mt-2 max-w-sm text-muted">
+                  Solo falta presionar <strong>enviar</strong> en WhatsApp. Si no se abrió,{' '}
+                  <a href={linkEnviado} target="_blank" rel="noreferrer" className="font-medium text-teal-600 underline">
+                    haz clic aquí
+                  </a>
+                  .
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm(inicial)
+                    setLinkEnviado(null)
+                  }}
+                  className="mt-6 text-sm font-medium text-muted underline hover:text-ink"
+                >
+                  Escribir otro mensaje
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit}>
-                <h3 style={{ fontWeight: 700, color: '#1a2e2b', fontSize: '1.2rem', marginBottom: '1.5rem' }}>Formulario de contacto</h3>
-                {[['nombre', 'Nombre completo', 'text'], ['email', 'Correo electrónico', 'email'], ['telefono', 'Teléfono (opcional)', 'tel']].map(([field, label, type]) => (
-                  <div key={field} style={{ marginBottom: '1rem' }}>
-                    <label style={{ display: 'block', color: '#1a2e2b', fontWeight: 600, fontSize: '0.88rem', marginBottom: '0.4rem' }}>{label}</label>
-                    <input type={type} value={form[field]} onChange={e => setForm({ ...form, [field]: e.target.value })}
-                      required={field !== 'telefono'}
-                      style={{ width: '100%', padding: '0.7rem 1rem', borderRadius: '0.4rem', border: '1.5px solid #d4ede9', outline: 'none', fontSize: '0.95rem', color: '#1a2e2b', background: '#fafafa', fontFamily: 'inherit' }} />
+              <form onSubmit={onSubmit} className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="nombre" className="mb-1.5 block text-sm font-medium text-ink">
+                      Nombre
+                    </label>
+                    <input
+                      id="nombre"
+                      name="nombre"
+                      required
+                      autoComplete="name"
+                      value={form.nombre}
+                      onChange={onChange}
+                      className={inputClass}
+                      placeholder="Tu nombre"
+                    />
                   </div>
-                ))}
-                <div style={{ marginBottom: '1rem' }}>
-                  <label style={{ display: 'block', color: '#1a2e2b', fontWeight: 600, fontSize: '0.88rem', marginBottom: '0.4rem' }}>Motivo de consulta</label>
-                  <select value={form.motivo} onChange={e => setForm({ ...form, motivo: e.target.value })} required
-                    style={{ width: '100%', padding: '0.7rem 1rem', borderRadius: '0.4rem', border: '1.5px solid #d4ede9', outline: 'none', fontSize: '0.95rem', color: '#1a2e2b', background: '#fafafa', fontFamily: 'inherit' }}>
-                    <option value="">Seleccionar...</option>
-                    <option>Psicoterapia individual</option>
-                    <option>Psicoterapia infanto-juvenil</option>
-                    <option>Terapia familiar o de pareja</option>
-                    <option>Psicodiagnóstico</option>
-                    <option>Peritaje psicológico</option>
-                    <option>Otro</option>
-                  </select>
+                  <div>
+                    <label htmlFor="telefono" className="mb-1.5 block text-sm font-medium text-ink">
+                      Teléfono <span className="font-normal text-muted">(opcional)</span>
+                    </label>
+                    <input
+                      id="telefono"
+                      name="telefono"
+                      type="tel"
+                      autoComplete="tel"
+                      value={form.telefono}
+                      onChange={onChange}
+                      className={inputClass}
+                      placeholder="+56 9"
+                    />
+                  </div>
                 </div>
-                <div style={{ marginBottom: '1.5rem' }}>
-                  <label style={{ display: 'block', color: '#1a2e2b', fontWeight: 600, fontSize: '0.88rem', marginBottom: '0.4rem' }}>Mensaje (opcional)</label>
-                  <textarea value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} rows={3}
-                    style={{ width: '100%', padding: '0.7rem 1rem', borderRadius: '0.4rem', border: '1.5px solid #d4ede9', outline: 'none', fontSize: '0.95rem', color: '#1a2e2b', background: '#fafafa', fontFamily: 'inherit', resize: 'vertical' }} />
+
+                <fieldset>
+                  <legend className="mb-2 text-sm font-medium text-ink">Motivo de consulta</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {motivosConsulta.map((m) => (
+                      <label
+                        key={m}
+                        className="cursor-pointer rounded-full border border-ink/15 px-4 py-2 text-sm text-ink transition has-checked:border-teal-600 has-checked:bg-teal-600 has-checked:text-white has-focus-visible:ring-4 has-focus-visible:ring-teal-500/25"
+                      >
+                        <input
+                          type="radio"
+                          name="motivo"
+                          value={m}
+                          checked={form.motivo === m}
+                          onChange={onChange}
+                          className="sr-only"
+                        />
+                        {m}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div>
+                  <label htmlFor="mensaje" className="mb-1.5 block text-sm font-medium text-ink">
+                    Mensaje <span className="font-normal text-muted">(opcional)</span>
+                  </label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows={4}
+                    value={form.mensaje}
+                    onChange={onChange}
+                    className={`${inputClass} resize-none`}
+                    placeholder="Cuéntame brevemente tu consulta…"
+                  />
                 </div>
-                <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Enviar mensaje</button>
+
+                <button
+                  type="submit"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-teal-600 py-4 font-semibold text-white transition hover:bg-teal-700 active:scale-[0.99]"
+                >
+                  <WhatsAppIcon /> Enviar por WhatsApp
+                </button>
+                <p className="text-center text-xs text-muted">
+                  Tu información es confidencial y solo se usa para responder tu consulta.
+                </p>
               </form>
             )}
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          #contacto .container-custom > div:last-child { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </section>
   )
 }

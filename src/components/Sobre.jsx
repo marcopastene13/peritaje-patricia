@@ -1,57 +1,52 @@
-import { FaUserMd, FaHeart, FaGraduationCap, FaBalanceScale } from 'react-icons/fa'
+import Icon from './ui/Icon'
+import { aniosExperiencia, contacto, enfoques, rasgos } from '../data/site'
 
 export default function Sobre() {
-  const valores = [
-    { icon: <FaHeart color="#2a7c6f" size={22} />, title: 'Empatía', desc: 'Acompañamiento cercano y comprensivo en cada proceso terapéutico.' },
-    { icon: <FaUserMd color="#2a7c6f" size={22} />, title: 'Profesionalismo', desc: 'Formación continua y aplicación de enfoques basados en evidencia.' },
-    { icon: <FaGraduationCap color="#2a7c6f" size={22} />, title: 'Experiencia', desc: 'Más de 10 años trabajando en clínica, salud mental y contexto forense.' },
-    { icon: <FaBalanceScale color="#2a7c6f" size={22} />, title: 'Rigor Técnico', desc: 'Peritajes elaborados con criterios técnicos, éticos y metodológicos.' },
-  ]
-
   return (
-    <section id="sobre" style={{ background: '#f5f0eb', padding: '5rem 1.5rem' }}>
-      <div className="container-custom">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
-          {/* Left */}
-          <div>
-            <span style={{ color: '#2a7c6f', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginBottom: '0.75rem' }}>
-              Sobre mí
-            </span>
-            <h2 className="section-title" style={{ fontSize: '2.2rem', marginBottom: '1.2rem' }}>Psicóloga comprometida con tu bienestar</h2>
-            <p style={{ color: '#4a6b66', lineHeight: 1.8, marginBottom: '1.2rem', fontSize: '1rem' }}>
-              Soy Patricia Santander, psicóloga clínica titulada, con más de 10 años de experiencia atendiendo
-              a niños, adolescentes, adultos y familias en diversas problemáticas de salud mental.
+    <section id="sobre" className="py-24 sm:py-32">
+      <div className="container-page grid gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className="reveal">
+          <p className="text-xs font-semibold tracking-[0.2em] text-teal-500 uppercase">Sobre mí</p>
+          <h2 className="mt-3 font-display text-3xl leading-tight font-medium text-ink sm:text-4xl">
+            Más de {aniosExperiencia} años acompañando personas y familias
+          </h2>
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              Soy psicóloga clínica titulada, con experiencia en atención psicológica y pericia forense. Trabajo con
+              niños, adolescentes, adultos y familias desde una mirada integradora y centrada en la persona.
             </p>
-            <p style={{ color: '#4a6b66', lineHeight: 1.8, marginBottom: '1.5rem', fontSize: '1rem' }}>
-              Actualmente me desempeño en el <strong style={{ color: '#1a2e2b' }}>Centro Psicológico Centenario</strong> y
-              en el ejercicio independiente como perito judicial, elaborando informes psicológicos y psicosociales
-              en materias de familia y penal para tribunales de justicia.
+            <p>
+              Mi labor clínica se desarrolla en el <strong className="font-semibold text-ink">{contacto.centro}</strong>,
+              en Maipú. En paralelo ejerzo como perito judicial independiente, elaborando informes técnicos para causas
+              de familia y penales.
             </p>
-            <p style={{ color: '#4a6b66', lineHeight: 1.8, marginBottom: '2rem', fontSize: '1rem' }}>
-              Mi enfoque integra modelos cognitivo-conductual, sistémico y humanista, adaptándome a las
-              necesidades únicas de cada persona y contexto.
-            </p>
-            <a href="#contacto" className="btn-primary">Solicitar hora</a>
           </div>
 
-          {/* Right - valores */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.2rem' }}>
-            {valores.map(v => (
-              <div key={v.title} className="card">
-                <div style={{ marginBottom: '0.8rem' }}>{v.icon}</div>
-                <h4 style={{ fontWeight: 700, color: '#1a2e2b', marginBottom: '0.4rem', fontSize: '1rem' }}>{v.title}</h4>
-                <p style={{ color: '#4a6b66', fontSize: '0.88rem', lineHeight: 1.6 }}>{v.desc}</p>
-              </div>
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Enfoques terapéuticos">
+            {enfoques.map((e) => (
+              <li key={e} className="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700">
+                {e}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-      </div>
 
-      <style>{`
-        @media (max-width: 768px) {
-          #sobre .container-custom > div { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {rasgos.map((r, i) => (
+            <li
+              key={r.titulo}
+              className="reveal rounded-3xl border border-ink/[0.06] bg-white p-7 shadow-sm shadow-teal-900/[0.03]"
+              style={{ '--reveal-delay': `${i * 80}ms` }}
+            >
+              <span className="grid size-11 place-items-center rounded-2xl bg-cream-100 text-teal-600">
+                <Icon name={r.icon} className="size-5" />
+              </span>
+              <h3 className="mt-5 font-semibold text-ink">{r.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{r.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

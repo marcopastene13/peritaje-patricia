@@ -1,77 +1,100 @@
-import { useState } from 'react'
-import { FaBars, FaTimes } from 'react-icons/fa'
-
-const links = [
-  { label: 'Sobre mí', href: '#sobre' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Peritajes', href: '#peritajes' },
-  { label: 'Trayectoria', href: '#trayectoria' },
-  { label: 'Contacto', href: '#contacto' },
-]
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import Logo from './ui/Logo'
+import { navLinks, whatsappUrl } from '../data/site'
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Cierra el menú móvil con Escape
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const solid = scrolled || open
+
   return (
-    <nav style={{ background: '#1f5e54', position: 'sticky', top: 0, zIndex: 50, boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-      <div className="container-custom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.5rem' }}>
-        <a href="#inicio" style={{ textDecoration: 'none' }}>
-          <div>
-            <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '1.1rem', display: 'block', lineHeight: 1.2 }}>Ps. Patricia Santander</span>
-            <span style={{ color: '#a8d5cd', fontSize: '0.78rem', fontWeight: 400 }}>Psicóloga Clínica & Perito Judicial</span>
-          </div>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-300 ${
+        solid ? 'bg-cream-50/90 py-3 shadow-[0_1px_0_rgb(0_0_0/0.06)] backdrop-blur-md' : 'bg-transparent py-5'
+      }`}
+    >
+      <div className="container-page flex items-center justify-between gap-6">
+        <a href="#inicio" aria-label="Patricia Santander, ir al inicio">
+          <Logo />
         </a>
 
-        {/* Desktop */}
-        <ul style={{ display: 'flex', gap: '2rem', listStyle: 'none', margin: 0, padding: 0 }} className="hidden-mobile">
-          {links.map(l => (
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-sm font-medium text-ink/80 transition-colors hover:text-teal-600">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noreferrer"
+          className="hidden rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700 lg:inline-flex"
+        >
+          Agendar hora
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="menu-movil"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          className="-mr-2 rounded-lg p-2 text-ink lg:hidden"
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+      </div>
+
+      <div
+        id="menu-movil"
+        hidden={!open}
+        className="container-page lg:hidden"
+      >
+        <ul className="mt-3 border-t border-ink/10 pt-3 pb-2">
+          {navLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} style={{ color: '#d4ede9', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.2s' }}
-                onMouseEnter={e => e.target.style.color = '#ffffff'}
-                onMouseLeave={e => e.target.style.color = '#d4ede9'}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-2 py-3 text-base font-medium text-ink hover:bg-teal-50"
+              >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
-
-        <a href="https://wa.me/56912345678" target="_blank" rel="noreferrer"
-          style={{ background: '#25d366', color: '#fff', padding: '0.5rem 1.2rem', borderRadius: '0.4rem', fontWeight: 600, fontSize: '0.85rem', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
-          className="hidden-mobile">
-          WhatsApp
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noreferrer"
+          className="mb-3 flex justify-center rounded-full bg-teal-600 px-5 py-3 font-semibold text-white"
+        >
+          Agendar hora
         </a>
-
-        {/* Mobile button */}
-        <button onClick={() => setOpen(!open)} style={{ background: 'none', border: 'none', color: '#fff', fontSize: '1.4rem', cursor: 'pointer', display: 'none' }} className="show-mobile">
-          {open ? <FaTimes /> : <FaBars />}
-        </button>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div style={{ background: '#1f5e54', borderTop: '1px solid rgba(255,255,255,0.1)', padding: '1rem 1.5rem' }}>
-          {links.map(l => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}
-              style={{ display: 'block', color: '#d4ede9', textDecoration: 'none', padding: '0.6rem 0', fontSize: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-              {l.label}
-            </a>
-          ))}
-          <a href="https://wa.me/56912345678" target="_blank" rel="noreferrer"
-            style={{ display: 'inline-block', marginTop: '1rem', background: '#25d366', color: '#fff', padding: '0.6rem 1.4rem', borderRadius: '0.4rem', fontWeight: 600, textDecoration: 'none' }}>
-            WhatsApp
-          </a>
-        </div>
-      )}
-
-      <style>{`
-        @media (max-width: 768px) {
-          .hidden-mobile { display: none !important; }
-          .show-mobile { display: block !important; }
-        }
-        @media (min-width: 769px) {
-          .show-mobile { display: none !important; }
-        }
-      `}</style>
-    </nav>
+    </header>
   )
 }
