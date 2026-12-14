@@ -11,9 +11,11 @@ export default function Hero() {
 
       <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <p className="reveal inline-flex items-center gap-2 rounded-full border border-teal-600/15 bg-white/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-600">
-            <span className="size-1.5 rounded-full bg-teal-500" />
-            Psicóloga clínica · Perito judicial forense
+          <p className="reveal inline-flex items-center gap-2 rounded-2xl border border-teal-600/15 bg-white/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-600">
+            <span className="size-1.5 shrink-0 rounded-full bg-teal-500" />
+            <span>
+              Psicóloga perito forense · <span className="font-medium">{contacto.acreditacion}</span>
+            </span>
           </p>
 
           <h1

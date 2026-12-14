@@ -1,6 +1,6 @@
 # Patricia Santander · Peritajes psicológicos
 
-Landing page de Patricia Santander, psicóloga clínica y perito judicial forense (Centro Psicológico Centenario, Maipú).
+Landing page de Patricia Santander, psicóloga perito forense acreditada en las Cortes de Apelaciones del país (2026–2027) (Centro Psicológico Centenario, Maipú).
 
 ## Stack
 

@@ -6,7 +6,7 @@ export default function Servicios() {
   return (
     <section id="servicios" className="bg-cream-50 py-24 sm:py-32">
       <div className="container-page">
-        <SectionHeading eyebrow="Atención clínica" title="Un espacio para cada etapa de la vida">
+        <SectionHeading eyebrow="Atención psicológica" title="Un espacio para cada etapa de la vida">
           Atención psicológica integral con enfoque humanista e integrativo, presencial en Maipú u online.
         </SectionHeading>
 

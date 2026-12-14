@@ -5,7 +5,8 @@
 
 export const contacto = {
   nombre: 'Patricia Santander',
-  titulo: 'Psicóloga clínica y perito forense',
+  titulo: 'Psicóloga perito forense',
+  acreditacion: 'Acreditada en las Cortes de Apelaciones del país · 2026–2027',
   whatsapp: '56986431293', // sin "+" ni espacios
   telefonoVisible: '+56 9 8643 1293',
   email: 'cconsultapsicologica@gmail.com',
@@ -21,9 +22,7 @@ export const contacto = {
   registroSIS: '',
 }
 
-// Año de titulación: la experiencia se calcula sola cada año.
-export const ANIO_INICIO = 2012
-export const aniosExperiencia = new Date().getFullYear() - ANIO_INICIO
+export const aniosExperiencia = 10
 
 export const whatsappUrl = (mensaje = 'Hola Patricia, quisiera agendar una hora.') =>
   `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje)}`
@@ -37,7 +36,7 @@ export const navLinks = [
 ]
 
 export const cifras = [
-  { valor: `+${aniosExperiencia}`, label: 'años de experiencia' },
+  { valor: `${aniosExperiencia}`, label: 'años de experiencia' },
   { valor: '+500', label: 'pacientes atendidos' },
   { valor: '+100', label: 'peritajes realizados' },
 ]
@@ -149,6 +148,13 @@ export const servicios = [
 
 export const experiencia = [
   {
+    periodo: '2026 — 2027',
+    cargo: 'Psicóloga perito forense acreditada',
+    lugar: 'Cortes de Apelaciones del país',
+    texto: 'Acreditada como perito psicóloga ante las Cortes de Apelaciones de Chile para el período 2026–2027.',
+    area: 'Forense',
+  },
+  {
     periodo: '2018 — hoy',
     cargo: 'Perito judicial forense independiente',
     lugar: 'Tribunales de Familia y Juzgados de Garantía, RM',
@@ -158,19 +164,19 @@ export const experiencia = [
   },
   {
     periodo: '2015 — hoy',
-    cargo: 'Psicóloga clínica',
+    cargo: 'Psicóloga',
     lugar: 'Centro Psicológico Centenario, Maipú',
     texto:
       'Atención individual, infantil y familiar. Psicodiagnóstico, psicoterapia y orientación a padres, en coordinación con un equipo multidisciplinario.',
-    area: 'Clínica',
+    area: 'Terapia',
   },
   {
     periodo: '2012 — 2015',
-    cargo: 'Psicóloga clínica',
+    cargo: 'Psicóloga',
     lugar: 'CESFAM, Municipalidad de Maipú',
     texto:
       'Salud mental en atención primaria: psicoterapia breve, intervención en crisis y programas de violencia intrafamiliar.',
-    area: 'Clínica',
+    area: 'Terapia',
   },
 ]
 
@@ -187,7 +193,7 @@ export const formacion = {
 }
 
 export const motivosConsulta = [
-  'Psicoterapia / atención clínica',
+  'Psicoterapia',
   'Psicodiagnóstico',
   'Peritaje judicial',
   'Otro',
