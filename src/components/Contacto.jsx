@@ -68,8 +68,8 @@ export default function Contacto() {
           Escríbeme por WhatsApp o completa el formulario y te respondo a la brevedad para coordinar.
         </SectionHeading>
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <ul className="reveal space-y-3">
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <ul className="reveal flex flex-col gap-4">
             {datos.map((d) => {
               const Contenido = (
                 <>
@@ -82,9 +82,9 @@ export default function Contacto() {
                   </span>
                 </>
               )
-              const base = 'flex items-start gap-4 rounded-2xl bg-white p-5'
+              const base = 'flex h-full items-center gap-4 rounded-3xl bg-white p-6 shadow-sm'
               return (
-                <li key={d.label}>
+                <li key={d.label} className="lg:flex-1">
                   {d.href ? (
                     <a
                       href={d.href}
@@ -101,7 +101,7 @@ export default function Contacto() {
             })}
           </ul>
 
-          <div className="reveal rounded-3xl bg-white p-7 shadow-sm sm:p-10" style={{ '--reveal-delay': '100ms' }}>
+          <div className="reveal rounded-3xl bg-white p-7 shadow-sm sm:p-8" style={{ '--reveal-delay': '100ms' }}>
             {linkEnviado ? (
               <div className="flex h-full flex-col items-center justify-center py-10 text-center" role="status">
                 <CircleCheck className="size-14 text-teal-500" aria-hidden="true" />
